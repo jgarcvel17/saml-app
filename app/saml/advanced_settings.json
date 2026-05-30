@@ -1,0 +1,36 @@
+{
+    "security": {
+        "nameIdEncrypted": false,
+        "authnRequestsSigned": false,
+        "logoutRequestSigned": false,
+        "logoutResponseSigned": false,
+        "signMetadata": false,
+        "wantMessagesSigned": false,
+        "wantAssertionsSigned": true,
+        "wantAssertionsEncrypted": false,
+        "wantNameId": true,
+        "wantNameIdEncrypted": false,
+        "wantAttributeStatement": true,
+        "requestedAuthnContext": false,
+        "requestedAuthnContextComparison": "exact",
+        "metadataValidUntil": "",
+        "metadataCacheDuration": "",
+        "signatureAlgorithm": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+        "digestAlgorithm": "http://www.w3.org/2001/04/xmlenc#sha256",
+        "rejectDeprecatedAlgorithm": true,
+        "allowRepeatAttributeName": true
+    },
+    "contactPerson": {
+        "technical": {
+            "givenName": "Admin",
+            "emailAddress": "admin@example.com"
+        }
+    },
+    "organization": {
+        "en-US": {
+            "name": "SAML Demo App",
+            "displayname": "SAML Demo App",
+            "url": "https://localhost:8080"
+        }
+    }
+}

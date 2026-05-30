@@ -1,0 +1,22 @@
+# Secrets & environment
+.env
+nginx/certs/
+app/saml/certs/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# Docker
+*.log
+
+# macOS
+.DS_Store

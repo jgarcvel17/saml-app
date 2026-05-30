@@ -1,0 +1,38 @@
+{
+    "strict": true,
+    "debug": true,
+    "sp": {
+        "entityId": "https://localhost:8080/saml/metadata",
+        "assertionConsumerService": {
+            "url": "https://localhost:8080/saml/acs",
+            "binding": "urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST"
+        },
+        "singleLogoutService": {
+            "url": "https://localhost:8080/saml/slo",
+            "binding": "urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect"
+        },
+        "NameIDFormat": "urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress",
+        "x509cert": "",
+        "privateKey": ""
+    },
+    "idp": {
+        "entityId": "REPLACE_WITH_IDP_ENTITY_ID",
+        "singleSignOnService": {
+            "url": "REPLACE_WITH_IDP_SSO_URL",
+            "binding": "urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect"
+        },
+        "singleLogoutService": {
+            "url": "REPLACE_WITH_IDP_SLO_URL",
+            "binding": "urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect"
+        },
+        "x509cert": "MIIC8DCCAdigAwIBAgIQJsBmeoEoL71LHqdtB9ZWsjANBgkqhkiG9w0BAQsFADA0MTIwMAYDVQQDEylNaWNyb3NvZnQgQXp1cmUgRmVkZXJhdGVkIFNTTyBDZXJ0aWZpY2F0ZTAeFw0yNjA1MzAwNjA3MzNaFw0yOTA1MzAwNjA3MzNaMDQxMjAwBgNVBAMTKU1pY3Jvc29mdCBBenVyZSBGZWRlcmF0ZWQgU1NPIENlcnRpZmljYXRlMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAw5gkK7PLxJvcdv3HaIysusYPWuk15cChBaK/679qKQAQyTiFuKWfHlnjlsG1IwX8GLWs1BAfn1M9NwVJix82KprvgBManO1HQBaFVoJYn8AkFaDRAHTAQNecbFD6nMmyYwZYkraAu4DBjU9JKSe95oPDolXS45/2lOYkZ4XPkGbJ0zhy+rZtTbnBXh8N+j5MGEeDcOFbaGyltfOUt5qcFkHi2VYcFt8dXg+ZjtfZgC0pQQJkKYj3R5ahMYRBdwvVMvwNSey3b6Md93+NkafXClLMEwepTnV+Dm+c98QGRKzQTnm1KOc8Qw2Sxk56YSF7huAA21pJUBrbT94FDM5x0QIDAQABMA0GCSqGSIb3DQEBCwUAA4IBAQA6umQXX33IdJtseiYYccZZAqNpvUn7Kh9+vODdXSWWVmeU9uu81n6XnhyrkYBDxSvM9WkOe1UQO0Y7wsPZUBtllnjxtCmMySheBOUwOFSe2bEr4BqQfb3mEHFvmEKUl321fkdttEtZVbcRgbZIHVuau+6LJumYeY2cUR0CDnEKyhDwfyCUYdzsGa68V622zTz3k9BFy4PLr8BIBzCWJgB+VC1xel4qz2U2sC7pzmJUmPINbz10HJj+9II5Gr8V74wZdWjyfCxfu2yk5inzsvRzhHUXpX8pAl7cMO9vVvIi7rmI6s3gHpK54aGJWD6XxEvhkW48375iPHvIuTAt6HKz",
+        "x509certMulti": {
+            "signing": [
+                "MIIC8DCCAdigAwIBAgIQJsBmeoEoL71LHqdtB9ZWsjANBgkqhkiG9w0BAQsFADA0MTIwMAYDVQQDEylNaWNyb3NvZnQgQXp1cmUgRmVkZXJhdGVkIFNTTyBDZXJ0aWZpY2F0ZTAeFw0yNjA1MzAwNjA3MzNaFw0yOTA1MzAwNjA3MzNaMDQxMjAwBgNVBAMTKU1pY3Jvc29mdCBBenVyZSBGZWRlcmF0ZWQgU1NPIENlcnRpZmljYXRlMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAw5gkK7PLxJvcdv3HaIysusYPWuk15cChBaK/679qKQAQyTiFuKWfHlnjlsG1IwX8GLWs1BAfn1M9NwVJix82KprvgBManO1HQBaFVoJYn8AkFaDRAHTAQNecbFD6nMmyYwZYkraAu4DBjU9JKSe95oPDolXS45/2lOYkZ4XPkGbJ0zhy+rZtTbnBXh8N+j5MGEeDcOFbaGyltfOUt5qcFkHi2VYcFt8dXg+ZjtfZgC0pQQJkKYj3R5ahMYRBdwvVMvwNSey3b6Md93+NkafXClLMEwepTnV+Dm+c98QGRKzQTnm1KOc8Qw2Sxk56YSF7huAA21pJUBrbT94FDM5x0QIDAQABMA0GCSqGSIb3DQEBCwUAA4IBAQA6umQXX33IdJtseiYYccZZAqNpvUn7Kh9+vODdXSWWVmeU9uu81n6XnhyrkYBDxSvM9WkOe1UQO0Y7wsPZUBtllnjxtCmMySheBOUwOFSe2bEr4BqQfb3mEHFvmEKUl321fkdttEtZVbcRgbZIHVuau+6LJumYeY2cUR0CDnEKyhDwfyCUYdzsGa68V622zTz3k9BFy4PLr8BIBzCWJgB+VC1xel4qz2U2sC7pzmJUmPINbz10HJj+9II5Gr8V74wZdWjyfCxfu2yk5inzsvRzhHUXpX8pAl7cMO9vVvIi7rmI6s3gHpK54aGJWD6XxEvhkW48375iPHvIuTAt6HKz"
+            ],
+            "encryption": [
+                "MIIC8DCCAdigAwIBAgIQJsBmeoEoL71LHqdtB9ZWsjANBgkqhkiG9w0BAQsFADA0MTIwMAYDVQQDEylNaWNyb3NvZnQgQXp1cmUgRmVkZXJhdGVkIFNTTyBDZXJ0aWZpY2F0ZTAeFw0yNjA1MzAwNjA3MzNaFw0yOTA1MzAwNjA3MzNaMDQxMjAwBgNVBAMTKU1pY3Jvc29mdCBBenVyZSBGZWRlcmF0ZWQgU1NPIENlcnRpZmljYXRlMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAw5gkK7PLxJvcdv3HaIysusYPWuk15cChBaK/679qKQAQyTiFuKWfHlnjlsG1IwX8GLWs1BAfn1M9NwVJix82KprvgBManO1HQBaFVoJYn8AkFaDRAHTAQNecbFD6nMmyYwZYkraAu4DBjU9JKSe95oPDolXS45/2lOYkZ4XPkGbJ0zhy+rZtTbnBXh8N+j5MGEeDcOFbaGyltfOUt5qcFkHi2VYcFt8dXg+ZjtfZgC0pQQJkKYj3R5ahMYRBdwvVMvwNSey3b6Md93+NkafXClLMEwepTnV+Dm+c98QGRKzQTnm1KOc8Qw2Sxk56YSF7huAA21pJUBrbT94FDM5x0QIDAQABMA0GCSqGSIb3DQEBCwUAA4IBAQA6umQXX33IdJtseiYYccZZAqNpvUn7Kh9+vODdXSWWVmeU9uu81n6XnhyrkYBDxSvM9WkOe1UQO0Y7wsPZUBtllnjxtCmMySheBOUwOFSe2bEr4BqQfb3mEHFvmEKUl321fkdttEtZVbcRgbZIHVuau+6LJumYeY2cUR0CDnEKyhDwfyCUYdzsGa68V622zTz3k9BFy4PLr8BIBzCWJgB+VC1xel4qz2U2sC7pzmJUmPINbz10HJj+9II5Gr8V74wZdWjyfCxfu2yk5inzsvRzhHUXpX8pAl7cMO9vVvIi7rmI6s3gHpK54aGJWD6XxEvhkW48375iPHvIuTAt6HKz"
+            ]
+        }
+    }
+}

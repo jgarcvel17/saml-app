@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — SAML Demo App</title>
+  <meta name="description" content="Dashboard de usuario autenticado con Microsoft Entra ID." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+</head>
+<body>
+
+  <!-- Animated background mesh -->
+  <div class="bg-mesh" aria-hidden="true">
+    <div class="bg-orb bg-orb--1"></div>
+    <div class="bg-orb bg-orb--2"></div>
+    <div class="bg-orb bg-orb--3"></div>
+  </div>
+
+  <!-- Top navigation bar -->
+  <nav class="navbar glass" role="navigation" aria-label="Barra de navegación">
+    <div class="navbar__brand">
+      <div class="app-icon app-icon--sm" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+          <rect width="15" height="15" rx="2" fill="#0078d4"/>
+          <rect x="17" width="15" height="15" rx="2" fill="#50e6ff"/>
+          <rect y="17" width="15" height="15" rx="2" fill="#7fba00"/>
+          <rect x="17" y="17" width="15" height="15" rx="2" fill="#ffb900"/>
+        </svg>
+      </div>
+      <span class="navbar__app-name">SAML Demo App</span>
+    </div>
+    <div class="navbar__actions">
+      <div class="user-chip" aria-label="Usuario autenticado">
+        <div class="user-avatar" aria-hidden="true">
+          {{ upn[0].upper() if upn else '?' }}
+        </div>
+        <span class="user-chip__upn">{{ upn }}</span>
+      </div>
+      <a href="{{ url_for('logout') }}" class="btn-ghost" id="btn-logout" role="button"
+         aria-label="Cerrar sesión">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+        Cerrar sesión
+      </a>
+    </div>
+  </nav>
+
+  <!-- Main content -->
+  <main class="dashboard-layout" role="main">
+
+    <!-- Welcome hero card -->
+    <div class="dashboard-hero glass" role="region" aria-label="Información de sesión">
+      <div class="hero-content">
+        <div class="hero-avatar" aria-hidden="true">
+          {{ upn[0].upper() if upn else '?' }}
+        </div>
+        <div class="hero-text">
+          <div class="hero-badge">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            Autenticado · SAML 2.0
+          </div>
+          <h1 class="hero-title">¡Bienvenido!</h1>
+          <p class="hero-subtitle">Has iniciado sesión correctamente</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Info cards grid -->
+    <div class="cards-grid">
+
+      <!-- UPN card -->
+      <div class="info-card glass" role="region" aria-label="Identidad del usuario">
+        <div class="info-card__icon info-card__icon--blue" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.8">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+        </div>
+        <div class="info-card__content">
+          <span class="info-card__label">User Principal Name (UPN)</span>
+          <span class="info-card__value" id="user-upn">{{ upn }}</span>
+        </div>
+      </div>
+
+      <!-- IdP card -->
+      <div class="info-card glass" role="region" aria-label="Proveedor de identidad">
+        <div class="info-card__icon info-card__icon--purple" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+        </div>
+        <div class="info-card__content">
+          <span class="info-card__label">Proveedor de identidad</span>
+          <span class="info-card__value">Microsoft Entra ID</span>
+        </div>
+      </div>
+
+      <!-- Protocol card -->
+      <div class="info-card glass" role="region" aria-label="Protocolo de autenticación">
+        <div class="info-card__icon info-card__icon--green" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.8">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <div class="info-card__content">
+          <span class="info-card__label">Protocolo</span>
+          <span class="info-card__value">SAML 2.0 · HTTP-POST Binding</span>
+        </div>
+      </div>
+
+      <!-- Session card -->
+      <div class="info-card glass" role="region" aria-label="Estado de sesión">
+        <div class="info-card__icon info-card__icon--amber" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+        </div>
+        <div class="info-card__content">
+          <span class="info-card__label">Sesión activa desde</span>
+          <span class="info-card__value" id="session-time">—</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SAML flow description -->
+    <div class="flow-card glass" role="region" aria-label="Descripción del flujo SAML">
+      <h2 class="flow-card__title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        Flujo de autenticación SAML completado
+      </h2>
+      <ol class="flow-steps" aria-label="Pasos del flujo SAML">
+        <li class="flow-step flow-step--done">
+          <span class="flow-step__num" aria-hidden="true">1</span>
+          <span>Tu navegador solicitó acceso a esta aplicación (SP)</span>
+        </li>
+        <li class="flow-step flow-step--done">
+          <span class="flow-step__num" aria-hidden="true">2</span>
+          <span>La app generó un <strong>SAMLRequest</strong> y te redirigió a Entra ID</span>
+        </li>
+        <li class="flow-step flow-step--done">
+          <span class="flow-step__num" aria-hidden="true">3</span>
+          <span>Entra ID validó tus credenciales y generó un <strong>SAMLResponse</strong> firmado</span>
+        </li>
+        <li class="flow-step flow-step--done">
+          <span class="flow-step__num" aria-hidden="true">4</span>
+          <span>La app verificó la firma digital del <strong>SAMLResponse</strong></span>
+        </li>
+        <li class="flow-step flow-step--done">
+          <span class="flow-step__num" aria-hidden="true">5</span>
+          <span>Se extrajo el UPN del token SAML y se creó la sesión local</span>
+        </li>
+      </ol>
+    </div>
+
+  </main>
+
+  <script>
+    // Show session start time
+    const sessionTimeEl = document.getElementById('session-time');
+    if (sessionTimeEl) {
+      const now = new Date();
+      sessionTimeEl.textContent = now.toLocaleTimeString('es-ES', {
+        hour: '2-digit', minute: '2-digit', second: '2-digit'
+      }) + ' · ' + now.toLocaleDateString('es-ES');
+    }
+  </script>
+
+</body>
+</html>

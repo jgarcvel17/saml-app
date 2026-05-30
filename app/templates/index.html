@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iniciar sesión — SAML Demo App</title>
+  <meta name="description" content="Accede de forma segura con tu cuenta corporativa de Microsoft Entra ID mediante SAML 2.0." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+</head>
+<body>
+
+  <!-- Animated background mesh -->
+  <div class="bg-mesh" aria-hidden="true">
+    <div class="bg-orb bg-orb--1"></div>
+    <div class="bg-orb bg-orb--2"></div>
+    <div class="bg-orb bg-orb--3"></div>
+  </div>
+
+  <main class="login-layout" role="main">
+    <div class="login-card glass" role="region" aria-label="Formulario de inicio de sesion">
+
+      <!-- Logo + Header -->
+      <div class="login-header">
+        <div class="app-icon" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <rect width="15" height="15" rx="2" fill="#0078d4"/>
+            <rect x="17" width="15" height="15" rx="2" fill="#50e6ff"/>
+            <rect y="17" width="15" height="15" rx="2" fill="#7fba00"/>
+            <rect x="17" y="17" width="15" height="15" rx="2" fill="#ffb900"/>
+          </svg>
+        </div>
+        <h1 class="login-title">Bienvenido</h1>
+        <p class="login-subtitle">Inicia sesion con tu cuenta corporativa</p>
+      </div>
+
+      <!-- Identity Provider badge -->
+      <div class="idp-badge">
+        <svg class="idp-badge__icon" width="16" height="16" viewBox="0 0 21 21" fill="none"
+             xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M0 0h10v10H0z" fill="#F25022"/>
+          <path d="M11 0h10v10H11z" fill="#7FBA00"/>
+          <path d="M0 11h10v10H0z" fill="#00A4EF"/>
+          <path d="M11 11h10v10H11z" fill="#FFB900"/>
+        </svg>
+        <span>Autenticacion via Microsoft Entra ID · SAML 2.0</span>
+      </div>
+
+      <!--
+        Los campos de usuario y contrasena son SOLO visuales.
+        La autenticacion ocurre completamente en Microsoft Entra ID.
+        El boton redirige directamente a /login que inicia el flujo SAML.
+        No se envia ningun formulario con credenciales al SP.
+      -->
+      <div class="login-form" id="login-form">
+
+        <div class="form-group">
+          <label class="form-label" for="username">Correo corporativo</label>
+          <div class="input-wrapper">
+            <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+            <input
+              type="email"
+              id="username"
+              class="form-input"
+              placeholder="usuario@empresa.com"
+              autocomplete="username"
+              aria-label="Correo corporativo (se introduce en Entra ID)"
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="password">Contrasena</label>
+          <div class="input-wrapper">
+            <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+            <input
+              type="password"
+              id="password"
+              class="form-input"
+              placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;"
+              autocomplete="current-password"
+              aria-label="Contrasena (se introduce en Entra ID)"
+            />
+          </div>
+          <p class="form-hint">Las credenciales se validan en Microsoft Entra ID</p>
+        </div>
+
+        <!-- Enlace directo a /login — inicia SAML SSO sin enviar campos como query params -->
+        <a href="/login" class="btn-primary" id="btn-sign-in" role="button"
+           aria-label="Continuar con Microsoft Entra ID">
+          <svg class="btn-icon" width="20" height="20" viewBox="0 0 21 21" fill="none"
+               xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M0 0h10v10H0z" fill="#fff" fill-opacity=".9"/>
+            <path d="M11 0h10v10H11z" fill="#fff" fill-opacity=".7"/>
+            <path d="M0 11h10v10H0z" fill="#fff" fill-opacity=".7"/>
+            <path d="M11 11h10v10H11z" fill="#fff" fill-opacity=".9"/>
+          </svg>
+          Continuar con Microsoft Entra ID
+          <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+
+      </div>
+
+      <!-- Security footer -->
+      <div class="security-footer">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <span>Conexion cifrada con SAML 2.0 · TLS 1.3</span>
+      </div>
+
+    </div>
+  </main>
+
+</body>
+</html>

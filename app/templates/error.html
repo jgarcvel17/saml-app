@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Error de autenticación — SAML Demo App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+</head>
+<body>
+
+  <div class="bg-mesh" aria-hidden="true">
+    <div class="bg-orb bg-orb--1 bg-orb--error"></div>
+    <div class="bg-orb bg-orb--2"></div>
+    <div class="bg-orb bg-orb--3"></div>
+  </div>
+
+  <main class="login-layout" role="main">
+    <div class="error-card glass" role="alert" aria-live="assertive">
+
+      <div class="error-icon" aria-hidden="true">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="15" y1="9" x2="9" y2="15"/>
+          <line x1="9" y1="9" x2="15" y2="15"/>
+        </svg>
+      </div>
+
+      <h1 class="error-title">Error de autenticación SAML</h1>
+      <p class="error-subtitle">Se produjo un error durante el proceso de autenticación.</p>
+
+      {% if reason %}
+      <div class="error-reason">
+        <span class="error-reason__label">Motivo:</span>
+        <span class="error-reason__text">{{ reason }}</span>
+      </div>
+      {% endif %}
+
+      {% if errors %}
+      <div class="error-list" role="list" aria-label="Lista de errores">
+        {% for error in errors %}
+        <div class="error-list__item" role="listitem">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          {{ error }}
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      <div class="error-actions">
+        <a href="{{ url_for('login') }}" class="btn-primary" id="btn-retry"
+           role="button" aria-label="Volver a intentar el inicio de sesión">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+          Reintentar autenticación
+        </a>
+      </div>
+
+      <p class="error-footer">
+        Si el problema persiste, contacta con el administrador del sistema y
+        proporciona el motivo del error mostrado arriba.
+      </p>
+
+    </div>
+  </main>
+
+</body>
+</html>
